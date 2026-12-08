@@ -7,20 +7,31 @@ Parse ← ⍣(
 | ⍩(⊂⊙⋕⋕) °$"[_->_]" # [n->m] becomes (n,m)
 | ⍩(⊂10⋕) °$"[_]"    # [n]    becomes (10,n)
 )
+Run ← ⍣(
+  ⍩⊙(⌊÷₁₀) °[14 0]    # Delete last char
+| ⍩⊙(⌝⊥₁₀⊥₈) °[13 0]  # Decimal to octal 
+| ⍩⊙(⌊÷) °[12 ⋅]      # Divides by n
+| ⍩⊙(×) °[11 ⋅]       # Multiplies by n
+| ⍩⊙(+×10) °[10 ⋅]    # Appends n
+| ⍩⊙(+×⊙-◡=⊥₁₀) °[⋅⋅] # Converts ns into ms
+)
 Compute ← (
-  /+♭ # Nonsense fn
+  # ⍢(⟜⊸(⊡)-₁?|>₀) ⊸⧻
+  0
+  # ⍢(⊙(Run)-₁|>₀) ⊸⧻
+  ⍥(˜Run⊙⊸⊢↻) ⊙⊸⧻
 )
 
 °□⊢Lines
 ⊜□ ⊸≠@  # Separate buttons by space character
 ≡Parse  # Categorize buttons
 
-⟜∘         # 1-perms
+⟜≡¤        # 1-perms
 ⟜(⟜∘♭₃˙⊞⊟) # 2-perms
 ♭₃⊞⊂       # 3-perms
 
-⊙⊙≡Compute # 1-perm results
-⊙≡Compute  # 2-perm results
-≡Compute   # 3-perm results
-◴⊂⊂        # Only use unique results
-/+         # Sum
+# ⊙⊙≡Compute # 1-perm results
+⊙≡Compute # 2-perm results
+# ≡Compute   # 3-perm results
+# ◴⊂⊂ # Only use unique results
+# /+  # Sum
