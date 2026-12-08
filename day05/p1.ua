@@ -1,4 +1,6 @@
-Lines ← {"[9] [*9] [/2] [1->9] [oct] [bksp]"}
+&fras "input.txt"
+↘₋₁ # Trim newline
+# Lines ← {"[9] [*9] [/2] [1->9] [oct] [bksp]"}
 # °□⊢Lines
 Parse ← ⍣(
   ⍩(14_0) °$"[bksp]" # [bksp] becomes (14,0)
@@ -9,21 +11,18 @@ Parse ← ⍣(
 | ⍩(⊂10⋕) °$"[_]"    # [n]    becomes (10,n)
 )
 Run ← ⍣(
-  ⍩(⌊÷₁₀) ⊙°[14 0]          # Delete last char
-| ⍩(⌝⊥10⊥8) ⊙°[13 0]        # Decimal to octal 
-| ⍩(⌊˜÷) ⊙°[12 ∘]           # Divides by n
-| ⍩(×) ⊙°[11 ∘]             # Multiplies by n
-| ⍩(+×₁₀) ⊙°[10 ∘]          # Appends n
-| ⍩(⌝⊥10+⊙(×⊙-)⟜⊸˜∊⊥10) ⊙°⊟ # Converts ns into ms
+  ⍩(⌊÷₁₀) ⊙°[14 0]                  # Delete last char
+| ⍩(⌝⊥10⊥8) ⊙°[13 0]                # Decimal to octal 
+| ⍩(⌊˜÷) ⊙°[12 ∘]                   # Divides by n
+| ⍩(×) ⊙°[11 ∘]                     # Multiplies by n
+| ⍩(+×₁₀) ⊙°[10 ∘]                  # Appends n
+| ⍩(⌝⊥10⨬(⊂|+⊙×⤙∊0)>₀⊸⧻⊥10) ⊙°[0 ∘] # Special case: convert 0 to n
+| ⍩(⌝⊥10+⊙(×⊙-)⟜⊸˜∊⊥10) ⊙°⊟         # Converts ns into ms
 )
 Compute ← (
-  # ⍢(⟜⊸(⊡)-₁?|>₀) ⊸⧻
-  # ⍢(⊙(Run)-₁|>₀) ⊸⧻
-  ⍥(Run⊙(⊸⊢↻₁)?) ⊙0 ⊸⧻
-  ⊙◌
+  ⍥(Run⊙(⊸⊢↻₁)) ⊙0 ⊸⧻
+  ⊙◌?
 )
-&fras "input.txt"
-↘₋₁     # Trim newline
 ⊜□ ⊸≠@  # Separate buttons by space character
 ≡Parse  # Categorize buttons
 
