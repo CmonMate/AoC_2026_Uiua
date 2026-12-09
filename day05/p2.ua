@@ -1,7 +1,6 @@
 &fras "input.txt"
 ↘₋₁ # Trim newline
-# Lines ← {"[9] [*9] [/2] [1->9] [oct] [bksp]"}
-# °□⊢Lines
+# "[9] [*9] [/2] [1->9] [oct] [bksp]"
 Parse ← |1 ⍣(
   ⍩(14_0) °$"[bksp]" # [bksp] becomes (14,0)
 | ⍩(13_0) °$"[oct]"  # [oct]  becomes (13,0)
@@ -20,21 +19,26 @@ Run ← |2 ⍣(
 | ⍩(⌝⊥10+⊙(×⊙-)⟜⊸˜∊⊥10) ⊙°⊟         # Converts ns into ms
 )
 Compute ← |1.2 (
-  ↻₋₁                # Makes sure we start with 1st command
-  ⍥(Run⊙(⊸⊢↻₁)) ⊸⊃⧻0 # rotates then takes runs top command
-  ⊙↻₁                # Rotates back so array is in order
+  ⍥(Run⊙⊃⊢↻₁) ⊸⊃⧻0 # Run each command in list
 )
-Loop ← |3.3 (
-  ⊙≡Compute  # Compute the microwave result after each set of commands
+Body ← |3.3 (
+  ⊙≡Compute  # Get microwave result for each set of commands
   ⊙(×⊸≤₉₉₉₉) # Anything greater than 4 digits fails
   ⊃(◴⊂|¬∊)   # Grab unique results
   ⊙(⊏⊚)      #  and corresponding commands
   ⊙(♭₃⊸⊞⊂)   # Create next instructions
 )
+
 ⊜□ ⊸≠@  # Separate buttons by space character
 ≡Parse  # Categorize buttons
 
-[0]
-⊙⊸≡¤                  # 1 length instructions
-⍢(:⊙⊸(/↧△)⋅Loop|≠₀) 1 # Loop until there are no unique instructions left
-/+◌
+⊸≡¤ # 1 length instructions
+[0] # 0 buttons pressed gives 0
+1   # Initial loop check
+# Loop until there are no unique instructions left
+⍢(⋅Body     # Runs the body whilst discarding loop bool
+  ⊃⋅(/↧△)⊙∘ # Put # of instructions on top of stack
+| ≠₀        # Makes sure there's at least one instruction left
+)
+⋅⊙⋅◌ # Pop everything off except list of possible results
+/+
