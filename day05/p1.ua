@@ -1,7 +1,7 @@
-&fras "input.txt"
-↘₋₁ # Trim newline
-# Lines ← {"[9] [*9] [/2] [1->9] [oct] [bksp]"}
-# °□⊢Lines
+# &fras "input.txt"
+# ↘₋₁ # Trim newline
+Lines ← {"[9] [*9] [/2] [1->9] [oct] [bksp]"}
+°□⊢Lines
 Parse ← ⍣(
   ⍩(14_0) °$"[bksp]" # [bksp] becomes (14,0)
 | ⍩(13_0) °$"[oct]"  # [oct]  becomes (13,0)
@@ -30,8 +30,11 @@ Compute ← (
 ⟜(⟜∘♭₃˙⊞⊟) # 2-perms
 ♭₃⊞⊂       # 3-perms
 
+# n-perms      0 1 2  3
+# each uniq #: 1 1 4 16
+# running tot: 1 2 6 22
 ⊙⊙≡Compute # 1-perm results
 ⊙≡Compute  # 2-perm results
-≡Compute   # 3-perm results
-◴⊂⊂        # Only use unique results
-/+         # Sum
+# ≡Compute   # 3-perm results
+# ◴⊂⊂        # Only use unique results
+# /+         # Sum

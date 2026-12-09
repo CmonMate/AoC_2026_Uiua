@@ -21,35 +21,26 @@ Run ← ⍣(
 | ⍩(⌝⊥10+⊙(×⊙-)⟜⊸˜∊⊥10) ⊙°⊟         # Converts ns into ms
 )
 Compute ← (
-  ⍥(Run⊙(⊸⊢↻₁)) ⊙0 ⊸⧻
+  ↻₋₁                 # Makes sure we start with 1st command
+  ⍥(Run⊙(⊸⊢↻₁)) ⊙0 ⊸⧻ # rotates then takes runs top command
+  ⊙↻₋₁                # Rotates back so array is in order
 )
-Unique ← (
-  ◴⊂     # Make one list of unique results
-  ⊸≤₉₉₉₉ # Max of 4 digits
-  ⊏⊚
+Loop ← (
+  ⊙≡Compute     # Compute the microwave result after each set of commands
+  ⊙(×⊸≤₉₉₉₉)    # Anything greater than 4 digits fails
+  ⊙(⊏⊚)⊃(◴⊂|¬∊) # Grab unique results and corresponding commands
+  ⊙(♭₃⊸⊞⊂)      # Create next instructions
 )
 ⊜□ ⊸≠@  # Separate buttons by space character
 ≡Parse  # Categorize buttons
 
-⊸≡¤          # 1 length instructions
-≡Compute     #
-⊃◴>₀         # Only grab nonzero results
-⊙(⊏⊚)        # Pull out the commands that gave the new numbers
-⊙(♭₃⊸⊞⊂)     # 2 length instructions
-⊙≡Compute    #
-⊃(Unique|¬∊) # Grab unique results and see what commands they go with
-⊙(⊏⊚)        # Pull out corresponding commands
-⊙(♭₃⊸⊞⊂)     # Create 3-perms
-⊙≡Compute    #
-⊃(Unique|¬∊) # Grab unique results and see what commands they go with
-⊙(⊏⊚)        # Pull out those corresponding commands
-⊙(♭₃⊸⊞⊂)     # Create next perms
-⊙≡Compute    #
-⊃(Unique|¬∊) # Grab unique results and see what commands they go with
-
-#
-# ⊙⊙≡Compute # 1-perm results
-# ⊙≡Compute  # 2-perm results
-# ≡Compute   # 3-perm results
-# ◴⊂⊂        # Only use unique results
-# /+         # Sum
+[0]
+⊙⊸≡¤ # 1 length instructions
+# example takes at least 15 loops
+⍢(:⊙⊸(/↧△)⋅Loop|≠₀) 1
+# ◌
+# ≡&p
+# /+◌
+# 35332647
+# 13223357
+#  3786257
