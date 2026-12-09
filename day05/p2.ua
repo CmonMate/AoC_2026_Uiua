@@ -3,7 +3,7 @@
 # ↘₋₁ # Trim newline
 Lines ← {"[9] [*9] [/2] [1->9] [oct] [bksp]"}
 °□⊢Lines
-Parse ← ⍣(
+Parse ← |1 ⍣(
   ⍩(14_0) °$"[bksp]" # [bksp] becomes (14,0)
 | ⍩(13_0) °$"[oct]"  # [oct]  becomes (13,0)
 | ⍩(⊂12⋕) °$"[/_]"   # [/n]   becomes (12,n)
@@ -11,7 +11,7 @@ Parse ← ⍣(
 | ⍩(⊂⊙⋕⋕) °$"[_->_]" # [n->m] becomes (n,m)
 | ⍩(⊂10⋕) °$"[_]"    # [n]    becomes (10,n)
 )
-Run ← ⍣(
+Run ← |2 ⍣(
   ⍩(⌊÷₁₀) ⊙°[14 0]                  # Delete last char
 | ⍩(⌝⊥10⊥8) ⊙°[13 0]                # Decimal to octal 
 | ⍩(⌊˜÷) ⊙°[12 ∘]                   # Divides by n
@@ -20,12 +20,12 @@ Run ← ⍣(
 | ⍩(⌝⊥10⨬(⊂|+⊙×⤙∊0)>₀⊸⧻⊥10) ⊙°[0 ∘] # Special case: convert 0 to n
 | ⍩(⌝⊥10+⊙(×⊙-)⟜⊸˜∊⊥10) ⊙°⊟         # Converts ns into ms
 )
-Compute ← (
+Compute ← |1.2 (
   ↻₋₁                 # Makes sure we start with 1st command
   ⍥(Run⊙(⊸⊢↻₁)) ⊙0 ⊸⧻ # rotates then takes runs top command
   ⊙↻₋₁                # Rotates back so array is in order
 )
-Loop ← (
+Loop ← |3.3 (
   ⊙≡Compute     # Compute the microwave result after each set of commands
   ⊙(×⊸≤₉₉₉₉)    # Anything greater than 4 digits fails
   ⊙(⊏⊚)⊃(◴⊂|¬∊) # Grab unique results and corresponding commands
