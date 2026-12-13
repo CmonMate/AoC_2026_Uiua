@@ -22,7 +22,6 @@ Compute ← |1.2 (
   ⍥(Run⊙⊃⊢↻₁) ⊸⊃⧻2026
 )
 
-⊜□ ⊸≠@\n # Separate by newlines
-≡(Parse°□)
+⊜Parse ⊸≠@\n # Separate by newlines
 Compute
 ⊙◌
