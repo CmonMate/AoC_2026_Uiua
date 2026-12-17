@@ -4,7 +4,7 @@
 
 # Parsing
 ⊜∘ ⊸≠@\n # Split on newlines
-⋉ ".#"   # Trees are 1s
+=@#      # Trees are 1s, else 0s
 
 # Solving
 ⊚          # Get coords of trees
