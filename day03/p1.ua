@@ -1,50 +1,29 @@
-≡°□ Lines
-⋉ ".#" # Trees are 1s, rest 0
-# Row check
-⟜≡(˙⊞×)      # Check every pair of elem in each row if they are trees
-⌵×≡(˙⊞- °△△) # create table of distances of each pair
+# Read file
+&fras "input.txt"
+# &fras "example.txt"
 
-¬⍥(⟜∘) ⊸⧻ ⊞≤⟜∘⇡⊸⧻ # Create array of upper triangles w/o diags
-×                 # Apply mask
-# Col check
-# RowIndices ← (
-  # ⟜(˙⊕¤⇡)
-  # ⟜≡≡▽
-  # ≡▽
-# )
-# ColIndices ← (
-  # ⟜⇡
-  # ⊙⊸[]
-  # ⟜⍥(⊂)
-  # ⟜▽⟜⇡
-  # ⊙(¤⊕∘)
-  # ⊙⊸[]
-  # ⍥(⊂)
-# )
-# AddIndices ← (
-  # ColIndices⊸⧻
-  # ⊙(RowIndices⊸⧻)
-  # ⍉⊟₃
-# )
-# NonZeroDists ← (
-  # ♭₂        # Flatten to list of the col-row-length arrays
-  # ▽⊸(≠0≡⊡2) # Get rid of ones with 0 dist
-# )
-# ColCheck ← (
-  # ◡(⊙(⊡0)⊡0) # 0th elements on top of stack; Cols
-  # ⊙⊙(
-    # ◡(⊙(⊡1)⊡1)  # Then 1ths; Rows
-    # ⊙⊙(⊙(⊡2)⊡2) # Then 2ths; Lengths
-  # )
-  # = # Must be in same column
-  # ⊙(
-    # -        # Difference of row indices 
-    # ⊙⟜(≠₀⟜=) # Lengths must be equal and not zero
-    # =        # Row distance and length mut be equal
-  # )
-  # ××× # All conditions must hold
-# )
-# AddIndices
-# NonZeroDists
-# ˙⊞ColCheck
-# ⍥₂/+ # Sum up number of squares found
+# Parsing
+⊜∘ ⊸≠@\n # Split on newlines
+⋉ ".#"   # Trees are 1s
+
+# Solving
+⊚          # Get coords of trees
+⧅< 2       # Get all unique pairs
+▽ ⊸≡(/=≡⊢) # Discard any pairs on different rows
+≡(⊂⊃(
+    # Compute all col dists
+    ⊢    # Keep the corner it started at
+  | /-≡⊣ # Distance between columns
+  )
+)
+⧅< 2             # Get all unique pairs
+▽ ⊸≡(/(×|=)⍉≡↘₁) # Discard any on different columns or different lengths
+≡(⊂⊃(
+    # Compute col distances now
+    ⊢    # Top-left coord and col dist
+  | /-≡⊢ # Distance between rows
+  )
+)
+▽ ⊸≡(/=↙₋₂) # Compute all squares
+# ≡↙₃ # Keep coord and side length
+⧻
